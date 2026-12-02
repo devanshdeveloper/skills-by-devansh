@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.15.0] - 2026-12-02
+
+### Added
+- **Repository Onboarding Skill (`onboard`)**:
+  - Imported and upgraded `repo-onboarding` (`/onboard`) inside `skills-by-devansh` as a 100% approval-gated, parameter-driven onboarding workflow targeting `claude-code`, `codex`, and `antigravity`.
+  - Added strict CLI parameter parsing (`--tools`, `--only`, `--skip`, `--scope`, `--mode`, `--interview`, `--existing`, `--resume`) with immediate halt and valid-option listing on unknown flags or values, ensuring flags like `--only agents-md` act strictly on the requested artifact and offer nothing else.
+  - Structured 7 sequential gates adhering to the repository gate containment invariant under `skills/onboard/references/gate-[0-6]-*/`: Gate 0 Scope, Gate 1 Detect (bounded read-only reads and monorepo detection), Gate 2 Interview (`grill` one-by-one vs `recommend` batch with `"leave out"` option and per-tool/per-artifact sub-references), Gate 3 Skill Discovery (`find-skills` + zero-trust `SKILL.md` inspection + per-skill approval), Gate 4 Plan (single-source-of-truth consolidation, tool byte/line limit checks, `--existing keep|merge|replace` diffs, per-file & user-path approvals), Gate 5 Apply (sequential editor-tool-only writes stopping on rejection/failure), and Gate 6 Verify & Walkthrough.
+  - Mapped official cross-tool paths, formats, budgets, and hook contracts for Antigravity, Claude Code, and Codex (including Codex `.codex/rules/*.rules` Starlark rules, `.codex/agents/*.toml`, `.codex/hooks.json` hash-trust requirement, and Claude `.claude/rules/` `paths:` globs and `AGENTS.md` fallback/import behavior).
+  - Registered `onboard` in `skills.manifest.json`, `plugin.json` (bumped to `1.15.0`), and `README.md`, and synchronized the installed Antigravity `repo-onboarding` plugin (`2.0.0`).
+
 ## [1.14.0] - 2026-11-27
 
 ### Changed

@@ -16,6 +16,7 @@ A collection of agent skills compatible with the [skills.sh](https://skills.sh/)
 | **create-nww-website** | Orchestrates end-to-end creation of Next.js websites with optional NWW CMS integration using a 9-stage human-gated workflow. Enforces single-mode markdown page specifications, Next.js project scaffolding, and manifest-driven incremental builds. Use when asked to create, scaffold, or develop an NWW website, run the website build pipeline, or start a new Next.js client project. | `skills/create-nww-website/SKILL.md` |
 | **integrate-nww-cms** | Audits an existing Next.js website, maps content to NWW CMS models, scaffolds a typed data-access client, migrates pages one by one with fallback resilience, unifies SEO and structured data, and configures on-demand revalidation. Use when integrating NWW CMS into an existing Next.js site or running /integrate-nww-cms. | `skills/integrate-nww-cms/SKILL.md` |
 | **nww** | Fast shortcut alias to start the NWW website pipeline. Use when the user types 'nww', 'start nww', or '/nww'. | `skills/nww/SKILL.md` |
+| **onboard** | Audits a repository and executes an approval-gated, parameter-driven onboarding workflow for Claude Code, Codex, and Antigravity without writing any unapproved files. Use when running /onboard. | `skills/onboard/SKILL.md` |
 | **poc-to-proposal** | Takes a completed proof-of-concept (PoC) from scope freeze to an executive proposal PDF through an eight-stage human-approved checklist. Use when a PoC is built and needs structured testing, staging deployment, landing page lead integration, custom demo subdomain, video walkthrough, NWW case study, and client proposal generation. | `skills/poc-to-proposal/SKILL.md` |
 | **sales-pipeline** | Executes an end-to-end, seven-stage human-gated sales pipeline for web agency services including custom web projects, paid pilot sprints, and ongoing technical retainers. Use when identifying target accounts, drafting cold outreach sequences, conducting discovery consultations, demonstrating live PoCs, running paid pilot trials, negotiating commercial conversions, or managing customer onboarding and success. | `skills/sales-pipeline/SKILL.md` |
 
@@ -333,6 +334,29 @@ nww
 ```
 
 > The agent activates `create-nww-website` immediately. Type `nww` to begin the intake interview, or `nww` followed by your brief to fast-track Gate 0.
+
+---
+
+## Skill: `onboard`
+
+Audits a repository and executes a 100% approval-gated, parameter-driven onboarding workflow for **Claude Code**, **Codex**, and **Antigravity**. Nothing is written without explicit item-by-item human approval.
+
+### Install
+
+```bash
+DISABLE_TELEMETRY=1 npx skills add devanshdeveloper/skills-by-devansh --skill onboard
+```
+
+### Usage & Parameters
+
+```text
+/onboard [--tools claude-code,codex,antigravity] [--only <artifacts>] [--skip <artifacts>]
+         [--scope project|user] [--mode audit|plan|apply] [--interview grill|recommend]
+         [--existing keep|merge|replace] [--resume]
+```
+
+* Artifact vocabulary: `agents-md`, `claude-md`, `rules`, `skills`, `skill-discovery`, `subagents`, `hooks`, `mcp-servers`, `settings`.
+* Example (`--only agents-md` creates strictly `AGENTS.md` and offers nothing else): `/onboard --only agents-md --tools claude-code,codex,antigravity --mode apply`
 
 ---
 
