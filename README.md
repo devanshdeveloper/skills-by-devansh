@@ -15,6 +15,7 @@ A collection of agent skills compatible with the [skills.sh](https://skills.sh/)
 | **create-nextjs-website** | Scaffold modern Next.js web applications with App Router, TypeScript, and production-ready structure. Use when the user asks to create, scaffold, or initialize a new Next.js website or web application with App Router, TypeScript, and clean component architecture. | `skills/create-nextjs-website/SKILL.md` |
 | **create-nww-website** | Orchestrates end-to-end creation of Next.js websites with optional NWW CMS integration using a 9-stage human-gated workflow. Enforces single-mode markdown page specifications, Next.js project scaffolding, and manifest-driven incremental builds. Use when asked to create, scaffold, or develop an NWW website, run the website build pipeline, or start a new Next.js client project. | `skills/create-nww-website/SKILL.md` |
 | **integrate-nww-cms** | Audits an existing Next.js website, maps content to NWW CMS models, scaffolds a typed data-access client, migrates pages one by one with fallback resilience, unifies SEO and structured data, and configures on-demand revalidation. Use when integrating NWW CMS into an existing Next.js site or running /integrate-nww-cms. | `skills/integrate-nww-cms/SKILL.md` |
+| **multi-agent-upgrade** | Upgrades a repository's AGENTS.md and optional parallel-work guardrails across Claude Code, Codex, and Antigravity behind strict human-approved gates so concurrent agents work safely in isolated worktrees and write per-session changelog fragments. Use when running /multi-agent-upgrade. | `skills/multi-agent-upgrade/SKILL.md` |
 | **nww** | Fast shortcut alias to start the NWW website pipeline. Use when the user types 'nww', 'start nww', or '/nww'. | `skills/nww/SKILL.md` |
 | **onboard** | Audits a repository and executes an approval-gated, parameter-driven onboarding workflow for Claude Code, Codex, and Antigravity without writing any unapproved files. Use when running /onboard. | `skills/onboard/SKILL.md` |
 | **poc-to-proposal** | Takes a completed proof-of-concept (PoC) from scope freeze to an executive proposal PDF through an eight-stage human-approved checklist. Use when a PoC is built and needs structured testing, staging deployment, landing page lead integration, custom demo subdomain, video walkthrough, NWW case study, and client proposal generation. | `skills/poc-to-proposal/SKILL.md` |
@@ -334,6 +335,27 @@ nww
 ```
 
 > The agent activates `create-nww-website` immediately. Type `nww` to begin the intake interview, or `nww` followed by your brief to fast-track Gate 0.
+
+---
+
+## Skill: `multi-agent-upgrade`
+
+Upgrades a repository's `AGENTS.md` and optional parallel-work guardrails (ownership lanes, per-session changelog fragments, worktree notes, and optional PreToolUse/Stop hooks) across **Claude Code**, **Codex**, and **Antigravity** behind 5 human-approved gates.
+
+### Install
+
+```bash
+DISABLE_TELEMETRY=1 npx skills add devanshdeveloper/skills-by-devansh --skill multi-agent-upgrade
+```
+
+### Usage
+
+```text
+/multi-agent-upgrade
+```
+
+* Idempotent `<!-- multi-agent:start -->` ... `<!-- multi-agent:end -->` update inside `AGENTS.md`.
+* Nothing written before Gate 4 explicit approval; optional hook configs (`assets/multi-agent-guard.mjs`) include per-tool adapters and require manual runtime testing before trusting.
 
 ---
 

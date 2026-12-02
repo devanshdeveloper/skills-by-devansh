@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.16.0] - 2026-12-02
+
+### Added
+- **Multi-Agent Upgrade Skill (`multi-agent-upgrade`)**:
+  - Added `/multi-agent-upgrade` 5-gate, approval-gated skill (`skills/multi-agent-upgrade/SKILL.md` and `references/gate-[1-5]-*/`) to prepare any repository for concurrent multi-agent development across Claude Code, Codex, and Antigravity.
+  - Gate 1 detects instruction files (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`), tool directories (`.agents/`, `.claude/`, `.codex/`), git commit/clean-tree status, existing hooks, `24,000 B` / `32 KiB` byte ceilings, and whether `CLAUDE.md` currently shadows `AGENTS.md`.
+  - Gate 2 offers modular opt-in components (`AGENTS.md` multi-agent section, lane map, changelog fragments, optional per-tool hooks, `CLAUDE.md` `@AGENTS.md` import, per-tool worktree helper notes), ensuring users selecting only `AGENTS.md` receive only that marker-wrapped section.
+  - Gate 3 derives non-overlapping ownership lanes and reserved shared files (change-request only) from real repository structure; Gate 4 shows exact diffs and performs idempotent updates between `<!-- multi-agent:start -->` and `<!-- multi-agent:end -->` markers; Gate 5 delivers a tailored manual test checklist and verified/unverified walkthrough.
+  - Added cross-platform Node.js guard template (`skills/multi-agent-upgrade/assets/multi-agent-guard.mjs`) with thin Antigravity, Claude Code, and Codex PreToolUse/Stop adapters reading `.agent-lane` and `.agents/multi-agent-lanes.json` (flagged as requiring runtime testing before trust).
+  - Registered `multi-agent-upgrade` in `skills.manifest.json`, `plugin.json` (bumped to `1.16.0`), and `README.md`.
+
 ## [1.15.0] - 2026-12-02
 
 ### Added
