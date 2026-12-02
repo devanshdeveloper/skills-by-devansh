@@ -1,0 +1,16 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "poc-to-proposal",
+  "displayName": "PoC to Proposal",
+  "version": "2.0.0",
+  "description": "Guides a completed proof-of-concept from scope freeze through testing, staging, landing page, demo subdomain, walkthrough video, case study, and client proposal PDF.",
+  "author": {
+    "name": "Devansh"
+  },
+  "homepage": "https://skills.sh/devanshdeveloper/skills-by-devansh",
+  "repository": "https://github.com/devanshdeveloper/skills-by-devansh",
+  "license": "MIT",
+  "suggestedPrompts": [
+    "/poc-to-proposal"
+  ]
+}

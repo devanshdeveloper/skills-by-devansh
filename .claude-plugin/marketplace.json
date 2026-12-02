@@ -1,0 +1,72 @@
+{
+  "name": "skills-by-devansh",
+  "owner": {
+    "name": "Devansh"
+  },
+  "metadata": {
+    "description": "Self-contained AI agent plugins and workflows for Claude Code, Codex, Cursor, Antigravity, and skills.sh.",
+    "version": "2.0.0"
+  },
+  "plugins": [
+    {
+      "name": "anti-slop",
+      "source": "./plugins/anti-slop",
+      "version": "2.0.0",
+      "description": "Scans website source files and strips AI-generated visual, copy, structural, and code leftovers via pure deletion without adding replacement content or styles."
+    },
+    {
+      "name": "apply-best-practices",
+      "source": "./plugins/apply-best-practices",
+      "version": "2.0.0",
+      "description": "Detects repository technology stack, discovers and security-vets best-practice skills via skills.sh, and applies vetted recommendations behind human approval gates."
+    },
+    {
+      "name": "asset-optimizer",
+      "source": "./plugins/asset-optimizer",
+      "version": "2.0.0",
+      "description": "Optimizes images, videos, PDFs, and brand logos into lightweight responsive WebP and MP4 assets with byte budget enforcement and manifest indexing."
+    },
+    {
+      "name": "create-nextjs-website",
+      "source": "./plugins/create-nextjs-website",
+      "version": "2.0.0",
+      "description": "Scaffolds modern Next.js web applications with App Router, TypeScript, and clean modular component architecture."
+    },
+    {
+      "name": "integrate-nww-cms",
+      "source": "./plugins/integrate-nww-cms",
+      "version": "2.0.0",
+      "description": "Audits an existing Next.js site, maps content to NWW CMS models, scaffolds a typed data client, migrates pages safely, unifies SEO, and configures revalidation."
+    },
+    {
+      "name": "multi-agent-upgrade",
+      "source": "./plugins/multi-agent-upgrade",
+      "version": "2.0.0",
+      "description": "Upgrades a repository's AGENTS.md, lane map, worktree workflow, changelog fragments, and guard hooks behind human approval gates for parallel agent work."
+    },
+    {
+      "name": "nww-website",
+      "source": "./plugins/nww-website",
+      "version": "2.0.0",
+      "description": "Orchestrates end-to-end Next.js App Router website creation with optional NWW CMS integration, structured specs, media tools, and human gates (includes nww alias)."
+    },
+    {
+      "name": "onboard",
+      "source": "./plugins/onboard",
+      "version": "2.0.0",
+      "description": "Audits a repository and executes an approval-gated, parameter-driven onboarding workflow across Antigravity, Claude Code, Codex, and Cursor."
+    },
+    {
+      "name": "poc-to-proposal",
+      "source": "./plugins/poc-to-proposal",
+      "version": "2.0.0",
+      "description": "Guides a completed proof-of-concept from scope freeze through testing, staging, landing page, demo subdomain, walkthrough video, case study, and client proposal PDF."
+    },
+    {
+      "name": "sales-pipeline",
+      "source": "./plugins/sales-pipeline",
+      "version": "2.0.0",
+      "description": "Executes a seven-stage human-gated sales pipeline for agency services from prospecting and outreach through discovery, PoC demos, paid pilots, and customer success."
+    }
+  ]
+}

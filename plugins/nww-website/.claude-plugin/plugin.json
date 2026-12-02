@@ -1,0 +1,11 @@
+{
+  "name": "nww-website",
+  "version": "2.0.0",
+  "description": "Orchestrates end-to-end Next.js App Router website creation with optional NWW CMS integration, structured specs, media tools, and human gates (includes nww alias).",
+  "author": {
+    "name": "Devansh"
+  },
+  "homepage": "https://skills.sh/devanshdeveloper/skills-by-devansh",
+  "repository": "https://github.com/devanshdeveloper/skills-by-devansh",
+  "license": "MIT"
+}

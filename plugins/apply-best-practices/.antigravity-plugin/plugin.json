@@ -1,0 +1,17 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "apply-best-practices",
+  "displayName": "Apply Best Practices",
+  "version": "2.0.0",
+  "description": "Detects repository technology stack, discovers and security-vets best-practice skills via skills.sh, and applies vetted recommendations behind human approval gates.",
+  "author": {
+    "name": "Devansh"
+  },
+  "homepage": "https://skills.sh/devanshdeveloper/skills-by-devansh",
+  "repository": "https://github.com/devanshdeveloper/skills-by-devansh",
+  "license": "MIT",
+  "suggestedPrompts": [
+    "/apply-best-practices",
+    "/apply-best-practices --dry-run"
+  ]
+}

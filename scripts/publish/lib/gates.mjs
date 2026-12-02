@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { runFullSecurityScan } from '../security-scan.mjs';
 import { execSafe, normalizeRemote, REPO_ROOT } from './git-utils.mjs';
-import { parseFrontmatter, auditSkillSpecs } from './spec-audit.mjs';
+import { parseFrontmatter, auditSkillSpecs, discoverSkillDirectories } from './spec-audit.mjs';
 
 // Gate 0: Configuration & Manifest
 export async function checkG0Config(repoRoot = REPO_ROOT) {
@@ -106,16 +106,13 @@ export async function checkG3SkillSpec(repoRoot) {
 // Gate 4: Catalog & Manifest Verification
 export async function checkG4CatalogAndManifest(repoRoot, manifest) {
   try {
-    const skillsDir = path.join(repoRoot, 'skills');
-    const skillFolders = fs.readdirSync(skillsDir, { withFileTypes: true })
-      .filter(d => d.isDirectory())
-      .map(d => d.name);
+    const discovered = discoverSkillDirectories(repoRoot);
 
     const publishable = [];
     const internal = [];
 
-    for (const name of skillFolders) {
-      const skillMd = path.join(skillsDir, name, 'SKILL.md');
+    for (const { skillName: name, skillPath } of discovered) {
+      const skillMd = path.join(skillPath, 'SKILL.md');
       if (!fs.existsSync(skillMd)) continue;
       const content = fs.readFileSync(skillMd, 'utf-8');
       const fm = parseFrontmatter(content);
@@ -190,10 +187,10 @@ export async function checkG6PrivacyAndIsolation(repoRoot) {
       privacyErrors.push('.gitignore is missing .agents/ rule');
     }
 
-    const skillsDir = path.join(repoRoot, 'skills');
     const skillFiles = [];
-    if (fs.existsSync(skillsDir)) {
-      for (const ent of fs.readdirSync(skillsDir, { withFileTypes: true, recursive: true })) {
+    for (const scanRoot of [path.join(repoRoot, 'plugins'), path.join(repoRoot, 'skills')]) {
+      if (!fs.existsSync(scanRoot)) continue;
+      for (const ent of fs.readdirSync(scanRoot, { withFileTypes: true, recursive: true })) {
         if (ent.isFile() && (ent.name.endsWith('.md') || ent.name.endsWith('.js') || ent.name.endsWith('.mjs'))) {
           skillFiles.push(path.join(ent.parentPath || ent.path, ent.name));
         }

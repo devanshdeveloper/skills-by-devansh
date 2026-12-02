@@ -1,0 +1,16 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "sales-pipeline",
+  "displayName": "Sales Pipeline",
+  "version": "2.0.0",
+  "description": "Executes a seven-stage human-gated sales pipeline for agency services from prospecting and outreach through discovery, PoC demos, paid pilots, and customer success.",
+  "author": {
+    "name": "Devansh"
+  },
+  "homepage": "https://skills.sh/devanshdeveloper/skills-by-devansh",
+  "repository": "https://github.com/devanshdeveloper/skills-by-devansh",
+  "license": "MIT",
+  "suggestedPrompts": [
+    "/sales-pipeline"
+  ]
+}

@@ -5,31 +5,53 @@
 
 A collection of agent skills compatible with the [skills.sh](https://skills.sh/) ecosystem and the `npx skills` CLI.
 
-## Available Skills
+## Available Plugins & Skills
 
 | Skill | Description | Location |
 | :--- | :--- | :--- |
-| **anti-slop** | Scans website source files, compiles candidate removals, and strips AI-generated visual, copy, structural, and code leftovers via pure deletion without adding replacement content or styles. Supports default Script Mode and Browser Inspection Mode. Use when running /anti-slop. | `skills/anti-slop/SKILL.md` |
-| **apply-best-practices** | Detects repository technology stack and architectural concerns, discovers and security-vets official best-practice skills via find-skills and skills.sh, and applies vetted recommendations incrementally behind explicit per-skill human approval gates. Use when running /apply-best-practices. | `skills/apply-best-practices/SKILL.md` |
-| **asset-optimizer** | Optimizes images, videos, PDFs, and brand logos into lightweight, responsive WebP/MP4 assets with byte budget enforcement and manifest indexing. Use when optimizing media files or running /asset-optimizer. | `skills/asset-optimizer/SKILL.md` |
-| **create-nextjs-website** | Scaffold modern Next.js web applications with App Router, TypeScript, and production-ready structure. Use when the user asks to create, scaffold, or initialize a new Next.js website or web application with App Router, TypeScript, and clean component architecture. | `skills/create-nextjs-website/SKILL.md` |
-| **create-nww-website** | Orchestrates end-to-end creation of Next.js websites with optional NWW CMS integration using a 9-stage human-gated workflow. Enforces single-mode markdown page specifications, Next.js project scaffolding, and manifest-driven incremental builds. Use when asked to create, scaffold, or develop an NWW website, run the website build pipeline, or start a new Next.js client project. | `skills/create-nww-website/SKILL.md` |
-| **integrate-nww-cms** | Audits an existing Next.js website, maps content to NWW CMS models, scaffolds a typed data-access client, migrates pages one by one with fallback resilience, unifies SEO and structured data, and configures on-demand revalidation. Use when integrating NWW CMS into an existing Next.js site or running /integrate-nww-cms. | `skills/integrate-nww-cms/SKILL.md` |
-| **multi-agent-upgrade** | Upgrades a repository's AGENTS.md and optional parallel-work guardrails across Claude Code, Codex, and Antigravity behind strict human-approved gates so concurrent agents work safely in isolated worktrees and write per-session changelog fragments. Use when running /multi-agent-upgrade. | `skills/multi-agent-upgrade/SKILL.md` |
-| **nww** | Fast shortcut alias to start the NWW website pipeline. Use when the user types 'nww', 'start nww', or '/nww'. | `skills/nww/SKILL.md` |
-| **onboard** | Audits a repository and executes an approval-gated, parameter-driven onboarding workflow for Claude Code, Codex, and Antigravity without writing any unapproved files. Use when running /onboard. | `skills/onboard/SKILL.md` |
-| **poc-to-proposal** | Takes a completed proof-of-concept (PoC) from scope freeze to an executive proposal PDF through an eight-stage human-approved checklist. Use when a PoC is built and needs structured testing, staging deployment, landing page lead integration, custom demo subdomain, video walkthrough, NWW case study, and client proposal generation. | `skills/poc-to-proposal/SKILL.md` |
-| **sales-pipeline** | Executes an end-to-end, seven-stage human-gated sales pipeline for web agency services including custom web projects, paid pilot sprints, and ongoing technical retainers. Use when identifying target accounts, drafting cold outreach sequences, conducting discovery consultations, demonstrating live PoCs, running paid pilot trials, negotiating commercial conversions, or managing customer onboarding and success. | `skills/sales-pipeline/SKILL.md` |
+| **anti-slop** | Scans website source files, compiles candidate removals, and strips AI-generated visual, copy, structural, and code leftovers via pure deletion without adding replacement content or styles. Supports default Script Mode and Browser Inspection Mode. | `plugins/anti-slop/skills/anti-slop/SKILL.md` |
+| **apply-best-practices** | Detects repository technology stack and architectural concerns, discovers and security-vets official best-practice skills via find-skills and skills.sh, and applies vetted recommendations incrementally behind explicit per-skill human approval gates. | `plugins/apply-best-practices/skills/apply-best-practices/SKILL.md` |
+| **asset-optimizer** | Optimizes images, videos, PDFs, and brand logos into lightweight, responsive WebP/MP4 assets with byte budget enforcement and manifest indexing. | `plugins/asset-optimizer/skills/asset-optimizer/SKILL.md` |
+| **create-nextjs-website** | Scaffold modern Next.js web applications with App Router, TypeScript, and production-ready structure. | `plugins/create-nextjs-website/skills/create-nextjs-website/SKILL.md` |
+| **create-nww-website** | Orchestrates end-to-end creation of Next.js websites with optional NWW CMS integration using a 10-stage human-gated workflow. | `plugins/nww-website/skills/create-nww-website/SKILL.md` |
+| **integrate-nww-cms** | Audits an existing Next.js website, maps content to NWW CMS models, scaffolds a typed data-access client, migrates pages one by one with fallback resilience, unifies SEO and structured data, and configures on-demand revalidation. | `plugins/integrate-nww-cms/skills/integrate-nww-cms/SKILL.md` |
+| **multi-agent-upgrade** | Upgrades a repository's AGENTS.md and optional parallel-work guardrails across Claude Code, Codex, Cursor, and Antigravity behind strict human-approved gates so concurrent agents work safely in isolated worktrees and write per-session changelog fragments. | `plugins/multi-agent-upgrade/skills/multi-agent-upgrade/SKILL.md` |
+| **nww** | Fast shortcut alias to start the NWW website pipeline (bundled in `nww-website`). | `plugins/nww-website/skills/nww/SKILL.md` |
+| **onboard** | Audits a repository and executes an approval-gated, parameter-driven onboarding workflow across Antigravity, Claude Code, Codex, and Cursor without writing any unapproved files. | `plugins/onboard/skills/onboard/SKILL.md` |
+| **poc-to-proposal** | Takes a completed proof-of-concept (PoC) from scope freeze to an executive proposal PDF through an eight-stage human-approved checklist. | `plugins/poc-to-proposal/skills/poc-to-proposal/SKILL.md` |
+| **sales-pipeline** | Executes an end-to-end, seven-stage human-gated sales pipeline for web agency services including custom web projects, paid pilot sprints, and ongoing technical retainers. | `plugins/sales-pipeline/skills/sales-pipeline/SKILL.md` |
 
 ## Installation
 
-Install all public skills from this repository as an Antigravity plugin:
+### Claude Code (`.claude-plugin/marketplace.json`)
 
 ```bash
-agy plugin install https://github.com/devanshdeveloper/skills-by-devansh
+claude plugin marketplace add devanshdeveloper/skills-by-devansh
+claude plugin install <plugin-name>@skills-by-devansh
 ```
 
-Or install all skills via the `skills` CLI:
+### Codex (`.agents/plugins/marketplace.json`)
+
+```bash
+codex plugin marketplace add devanshdeveloper/skills-by-devansh
+```
+Then install any plugin from the Codex Plugins Directory and invoke skills with `$<skill-name>` or `/skills`.
+
+### Cursor (`.cursor-plugin/marketplace.json`)
+
+Register `.cursor-plugin/marketplace.json` or install plugins from `plugins/<plugin-name>/` in Cursor Customize.
+
+### Antigravity
+
+Install any plugin directly from local checkout or GitHub subfolder (`tree/<branch>/plugins/<plugin-name>`):
+
+```bash
+agy plugin install https://github.com/devanshdeveloper/skills-by-devansh/tree/main/plugins/<plugin-name>
+# Or locally:
+agy plugin install ./plugins/<plugin-name>
+```
+
+### skills.sh CLI
 
 ```bash
 DISABLE_TELEMETRY=1 npx skills add devanshdeveloper/skills-by-devansh
@@ -68,7 +90,7 @@ Scans website source files, compiles candidate removals, and strips AI-generated
 Install as an Antigravity plugin:
 
 ```bash
-agy plugin install https://github.com/devanshdeveloper/skills-by-devansh
+agy plugin install ./plugins/anti-slop
 ```
 
 Or install via the `skills` CLI:
@@ -101,7 +123,7 @@ In your chat with Antigravity (App, IDE, or CLI), trigger the skill:
 ### Two-Mode Architecture & Invariants
 
 1. **Mode 1: Script Mode (Default):**
-   - Scans user-facing source and content files (`.tsx`, `.jsx`, `.ts`, `.js`, `.json`, `.mdx`, `.md`) using the read-only AST scanner (`skills/anti-slop/scripts/slop-scan/index.mjs`).
+   - Scans user-facing source and content files (`.tsx`, `.jsx`, `.ts`, `.js`, `.json`, `.mdx`, `.md`) using the read-only AST scanner (`plugins/anti-slop/skills/anti-slop/scripts/slop-scan/index.mjs`).
    - Checks for custom project rules and whitelists in `.agents/rules/anti-slop.md` or `.agents/anti-slop-keep.md`.
    - Strips visual blueprint slop (mono-caps eyebrows, numbered kickers, card sequence codes, dot meters, two-tone headings, trailing arrows, framing rails), copy tropes (solitary em-dashes swapped to punctuation, engineering stock phrases, manifesto taglines), structural redundancy (in-grid CTA tiles, footer promo cells, nav offering counters, duplicate summaries), and code hygiene bloat.
    - Preserves all protected items (placeholder frames, `FIG. 01` captions, `CLIENT PLACEHOLDER` boxes, `.example` emails, authentic product identity, nav links).
@@ -123,7 +145,7 @@ Detects repository technology stack and architectural concerns, discovers and se
 Install as an Antigravity plugin:
 
 ```bash
-agy plugin install https://github.com/devanshdeveloper/skills-by-devansh
+agy plugin install ./plugins/anti-slop
 ```
 
 Or install via the `skills` CLI:
@@ -242,7 +264,7 @@ Integrates the NWW headless CMS into an existing Next.js website (App Router, Pa
 Install as an Antigravity plugin:
 
 ```bash
-agy plugin install https://github.com/devanshdeveloper/skills-by-devansh
+agy plugin install ./plugins/anti-slop
 ```
 
 Or install via the `skills` CLI:
@@ -451,16 +473,16 @@ Initialize Gate 1 (Prospecting) and begin ICP qualification and signal research.
 
 ### Authoring a New Skill
 
-1. Navigate to the `skills/` directory:
+1. Navigate to a plugin's `skills/` directory under `plugins/<plugin-name>/skills/`:
    ```bash
-   cd skills
+   cd plugins/<plugin-name>/skills
    ```
 2. Initialize a new skill template:
    ```bash
    npx skills init <skill-name>
    ```
    *Note: `<skill-name>` must use lowercase letters, numbers, and hyphens.*
-3. Open `skills/<skill-name>/SKILL.md` and complete the YAML frontmatter and markdown instructions:
+3. Open `plugins/<plugin-name>/skills/<skill-name>/SKILL.md` and complete the YAML frontmatter and markdown instructions:
    ```markdown
    ---
    name: <skill-name>

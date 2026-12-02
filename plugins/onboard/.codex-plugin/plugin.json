@@ -1,0 +1,12 @@
+{
+  "name": "onboard",
+  "version": "2.0.0",
+  "description": "Audits a repository and executes an approval-gated, parameter-driven onboarding workflow across Antigravity, Claude Code, Codex, and Cursor.",
+  "skills": "./skills/",
+  "author": {
+    "name": "Devansh"
+  },
+  "homepage": "https://skills.sh/devanshdeveloper/skills-by-devansh",
+  "repository": "https://github.com/devanshdeveloper/skills-by-devansh",
+  "license": "MIT"
+}

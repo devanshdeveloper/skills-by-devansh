@@ -12,39 +12,22 @@ Unlike traditional web or service codebases, this repository is **documentation-
 
 ```
 skills-by-devansh/
-├── skills/                             # The published skills catalog
-│   ├── create-nextjs-website/          # App Router scaffolding skill
-│   │   └── SKILL.md                    # Single-file runbook & frontmatter
-│   ├── create-nww-website/             # Multi-stage website builder
-│   │   ├── SKILL.md                    # Master 9-stage pipeline runbook
-│   │   ├── assets/                     # Standalone templates & client review assets
-│   │   │   └── client-review-template.html
-│   │   ├── references/                 # Modular gate reference specifications (zero loose files in root)
-│   │   │   ├── gate-0-intake/          # Stage 0: runbook.md, client-questionnaire.md, pipeline-stages.md
-│   │   │   ├── gate-1-tech-stack/      # Stage 1: runbook.md
-│   │   │   ├── gate-2-design-theory/   # Stage 2: runbook.md, design-variations.md
-│   │   │   ├── gate-3-page-list/       # Stage 3: runbook.md
-│   │   │   ├── gate-4-seo-strategy/    # Stage 4: runbook.md, seo-tool-library.md, seo-tool-registry.json
-│   │   │   ├── gate-5-page-specs/      # Stage 5: runbook.md, cms-architecture.md, stock-image-sourcing.md, cms/
-│   │   │   ├── gate-6-scaffolding/     # Stage 6: runbook.md, batch-01 through batch-06 modular rulebooks & references
-│   │   │   ├── gate-7-sub-pages/       # Stage 7: runbook.md
-│   │   │   ├── gate-8-additional-features/ # Stage 8: rulebook.md, site/features/nww-analytics/
-│   │   │   └── gate-9-final-verification/  # Stage 9: runbook.md
-│   │   └── scripts/                    # Embedded CLI helper tools
-│   │       ├── assets-optimizer/       # Sharp/ffmpeg image/video pipeline
-│   │       ├── stock-fetch/            # Stock image provenance & fetch
-│   │       ├── client-review/          # Gate 2 visual review hub and portal generator
-│   │       ├── reference-capture/      # Automated reference landing page DOM & screenshot capture
-│   │       ├── site-fetch/             # Universal site crawler & page-type capture (previous site & references)
-│   │       ├── client-notify/          # Multi-stage client email review & approval notification engine
-│   │       ├── structure-audit/        # Stage 8 deliverables and coding conventions validator
-│   │       ├── content-pipeline/       # MDX validation, SEO audit, seed compilation, and CMS sync CLI
-│   │       └── seo/                    # PageSpeed Insights & sitemap/robots CLI helpers
-│   ├── nww/                            # Shortcut alias skill for create-nww-website
-│   │   └── SKILL.md                    # Fast shortcut delegation runbook
-│   └── publish/                        # Maintainer-only release skill (metadata.internal)
-│       ├── SKILL.md                    # 10-gate release runbook
-│       └── references/                 # Preflight gates & incident response
+├── .claude-plugin/marketplace.json       # Claude Code plugin marketplace
+├── .agents/plugins/marketplace.json      # Codex native repo marketplace
+├── .cursor-plugin/marketplace.json       # Cursor plugin marketplace
+├── plugins/                              # Self-contained cross-tool plugins
+│   ├── <plugin-name>/
+│   │   ├── .claude-plugin/plugin.json    # Claude Code wrapper manifest
+│   │   ├── .codex-plugin/plugin.json     # Codex compatibility manifest
+│   │   ├── .cursor-plugin/plugin.json    # Cursor wrapper manifest
+│   │   ├── .antigravity-plugin/plugin.json # Strict Antigravity manifest
+│   │   ├── README.md                     # Tool matrix, invocation & install guide
+│   │   └── skills/<skill-name>/SKILL.md  # Single shared skill source
+│   └── nww-website/                      # Bundles create-nww-website + nww
+├── skills/                               # Maintainer-only skills catalog
+│   └── publish/                          # Maintainer-only release skill (metadata.internal)
+│       ├── SKILL.md                      # 10-gate release runbook
+│       └── references/                   # Preflight gates & incident response
 ├── scripts/                            # Repository maintenance utilities
 │   └── publish/                        # Preflight validator, security scan & release CLI
 ├── docs/                               # Architecture and repo documentation
@@ -132,7 +115,7 @@ When an agent executes the `create-nww-website` or `nww` pipeline to develop a w
 ## Skills.sh & Discovery Model
 
 Skills in this repository conform to the skills.sh decentralized distribution standard:
-1. **Repository Layout**: Each skill is a named directory under `skills/<skill-name>/` containing a `SKILL.md` file.
+1. **Repository Layout**: Public skills reside under `plugins/<plugin-name>/skills/<skill-name>/SKILL.md` (with maintainer-only `publish` under `skills/publish/SKILL.md`).
 2. **YAML Frontmatter**: The `SKILL.md` must start with YAML frontmatter containing:
    - `name`: Lowercase, hyphen-separated identifier matching the directory.
    - `description`: Third-person synopsis describing *what* the skill does and *when* the agent should invoke it.

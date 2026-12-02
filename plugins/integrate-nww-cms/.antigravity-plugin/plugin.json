@@ -1,0 +1,16 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "integrate-nww-cms",
+  "displayName": "Integrate NWW CMS",
+  "version": "2.0.0",
+  "description": "Audits an existing Next.js site, maps content to NWW CMS models, scaffolds a typed data client, migrates pages safely, unifies SEO, and configures revalidation.",
+  "author": {
+    "name": "Devansh"
+  },
+  "homepage": "https://skills.sh/devanshdeveloper/skills-by-devansh",
+  "repository": "https://github.com/devanshdeveloper/skills-by-devansh",
+  "license": "MIT",
+  "suggestedPrompts": [
+    "/integrate-nww-cms"
+  ]
+}

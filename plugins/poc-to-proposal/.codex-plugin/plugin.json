@@ -1,0 +1,12 @@
+{
+  "name": "poc-to-proposal",
+  "version": "2.0.0",
+  "description": "Guides a completed proof-of-concept from scope freeze through testing, staging, landing page, demo subdomain, walkthrough video, case study, and client proposal PDF.",
+  "skills": "./skills/",
+  "author": {
+    "name": "Devansh"
+  },
+  "homepage": "https://skills.sh/devanshdeveloper/skills-by-devansh",
+  "repository": "https://github.com/devanshdeveloper/skills-by-devansh",
+  "license": "MIT"
+}

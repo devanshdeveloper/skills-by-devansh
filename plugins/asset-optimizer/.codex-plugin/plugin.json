@@ -1,0 +1,12 @@
+{
+  "name": "asset-optimizer",
+  "version": "2.0.0",
+  "description": "Optimizes images, videos, PDFs, and brand logos into lightweight responsive WebP and MP4 assets with byte budget enforcement and manifest indexing.",
+  "skills": "./skills/",
+  "author": {
+    "name": "Devansh"
+  },
+  "homepage": "https://skills.sh/devanshdeveloper/skills-by-devansh",
+  "repository": "https://github.com/devanshdeveloper/skills-by-devansh",
+  "license": "MIT"
+}

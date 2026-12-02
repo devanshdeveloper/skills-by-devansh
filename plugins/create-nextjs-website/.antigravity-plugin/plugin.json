@@ -1,0 +1,16 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "create-nextjs-website",
+  "displayName": "Create Next.js Website",
+  "version": "2.0.0",
+  "description": "Scaffolds modern Next.js web applications with App Router, TypeScript, and clean modular component architecture.",
+  "author": {
+    "name": "Devansh"
+  },
+  "homepage": "https://skills.sh/devanshdeveloper/skills-by-devansh",
+  "repository": "https://github.com/devanshdeveloper/skills-by-devansh",
+  "license": "MIT",
+  "suggestedPrompts": [
+    "Scaffold a new Next.js App Router website with create-nextjs-website"
+  ]
+}

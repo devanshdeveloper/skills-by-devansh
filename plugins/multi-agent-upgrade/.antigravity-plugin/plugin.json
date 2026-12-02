@@ -1,0 +1,16 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "multi-agent-upgrade",
+  "displayName": "Multi-Agent Upgrade",
+  "version": "2.0.0",
+  "description": "Upgrades a repository's AGENTS.md, lane map, worktree workflow, changelog fragments, and guard hooks behind human approval gates for parallel agent work.",
+  "author": {
+    "name": "Devansh"
+  },
+  "homepage": "https://skills.sh/devanshdeveloper/skills-by-devansh",
+  "repository": "https://github.com/devanshdeveloper/skills-by-devansh",
+  "license": "MIT",
+  "suggestedPrompts": [
+    "/multi-agent-upgrade"
+  ]
+}

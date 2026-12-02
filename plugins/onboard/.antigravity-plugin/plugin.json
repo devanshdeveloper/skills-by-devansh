@@ -1,0 +1,17 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "onboard",
+  "displayName": "Repository Onboarding",
+  "version": "2.0.0",
+  "description": "Audits a repository and executes an approval-gated, parameter-driven onboarding workflow across Antigravity, Claude Code, Codex, and Cursor.",
+  "author": {
+    "name": "Devansh"
+  },
+  "homepage": "https://skills.sh/devanshdeveloper/skills-by-devansh",
+  "repository": "https://github.com/devanshdeveloper/skills-by-devansh",
+  "license": "MIT",
+  "suggestedPrompts": [
+    "/onboard",
+    "/onboard --only agents-md --mode apply"
+  ]
+}

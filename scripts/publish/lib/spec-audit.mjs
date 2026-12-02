@@ -28,18 +28,39 @@ export function parseFrontmatter(content) {
   return result;
 }
 
+// Discover all skill directories across plugins/*/skills/* and skills/*
+export function discoverSkillDirectories(repoRoot = REPO_ROOT) {
+  const found = [];
+  const pluginsDir = path.join(repoRoot, 'plugins');
+  if (fs.existsSync(pluginsDir)) {
+    for (const pEnt of fs.readdirSync(pluginsDir, { withFileTypes: true }).filter(d => d.isDirectory())) {
+      const pSkillsDir = path.join(pluginsDir, pEnt.name, 'skills');
+      if (!fs.existsSync(pSkillsDir)) continue;
+      for (const sEnt of fs.readdirSync(pSkillsDir, { withFileTypes: true }).filter(d => d.isDirectory())) {
+        found.push({ skillName: sEnt.name, skillPath: path.join(pSkillsDir, sEnt.name), pluginName: pEnt.name });
+      }
+    }
+  }
+  const skillsDir = path.join(repoRoot, 'skills');
+  if (fs.existsSync(skillsDir)) {
+    for (const sEnt of fs.readdirSync(skillsDir, { withFileTypes: true }).filter(d => d.isDirectory())) {
+      found.push({ skillName: sEnt.name, skillPath: path.join(skillsDir, sEnt.name), pluginName: null });
+    }
+  }
+  return found;
+}
+
 // Reusable skill specification audit (Gate 3)
 export function auditSkillSpecs(repoRoot = REPO_ROOT) {
-  const skillsDir = path.join(repoRoot, 'skills');
-  if (!fs.existsSync(skillsDir)) {
-    return { passed: false, errors: ['skills/ directory missing'], totalSkills: 0 };
+  const skillFolders = discoverSkillDirectories(repoRoot);
+  if (skillFolders.length === 0) {
+    return { passed: false, errors: ['No skills discovered under plugins/*/skills/ or skills/'], totalSkills: 0 };
   }
-  const skillFolders = fs.readdirSync(skillsDir, { withFileTypes: true }).filter(d => d.isDirectory());
   const specErrors = [];
 
   for (const folder of skillFolders) {
-    const skillName = folder.name;
-    const skillPath = path.join(skillsDir, skillName);
+    const skillName = folder.skillName;
+    const skillPath = folder.skillPath;
     const skillMd = path.join(skillPath, 'SKILL.md');
 
     if (!fs.existsSync(skillMd)) {

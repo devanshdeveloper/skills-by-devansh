@@ -1,0 +1,11 @@
+{
+  "name": "integrate-nww-cms",
+  "version": "2.0.0",
+  "description": "Audits an existing Next.js site, maps content to NWW CMS models, scaffolds a typed data client, migrates pages safely, unifies SEO, and configures revalidation.",
+  "author": {
+    "name": "Devansh"
+  },
+  "homepage": "https://skills.sh/devanshdeveloper/skills-by-devansh",
+  "repository": "https://github.com/devanshdeveloper/skills-by-devansh",
+  "license": "MIT"
+}

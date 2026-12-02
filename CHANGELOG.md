@@ -5,6 +5,26 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.0] - 2026-12-02
+
+### Changed (Breaking Repository Layout — Cross-Tool Plugin Architecture)
+- **Self-Contained Cross-Tool Plugins (`plugins/<plugin>/`)**:
+  - Reorganized all `11` public skills from `skills/<name>/` into `10` self-contained plugins under `plugins/` (bundling `nww` and `create-nww-website` inside `plugins/nww-website/` so `nww`'s relative link stays inside the plugin root with zero external `../` escapes or symlinks; maintainer-only `publish` remains at `skills/publish/`).
+  - Removed root `plugin.json` to prevent shadowing and added four per-tool manifests inside every plugin (`.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, `.cursor-plugin/plugin.json`, and strict-schema `.antigravity-plugin/plugin.json`) with matching `name`, `version: "2.0.0"`, and `description`, plus a concise per-plugin `README.md` with support matrix, tool invocation, and install locations.
+  - Added three repo-root marketplaces: `.claude-plugin/marketplace.json`, `.agents/plugins/marketplace.json` (tracked via `!.agents/plugins/` in `.gitignore`), and `.cursor-plugin/marketplace.json`.
+  - Standardized explicit-only `SKILL.md` frontmatter (`disable-model-invocation: true`) and added `agents/openai.yaml` (`policy.allow_implicit_invocation: false`) for Codex explicit-only parity across `anti-slop`, `apply-best-practices`, `integrate-nww-cms`, `multi-agent-upgrade`, and `onboard`.
+  - Neutralized Antigravity-specific command and tool wording across all `11` public skills, resolved `47` hardcoded `skills/<name>/` path references to skill-root relative paths, and added `agent-tools.md` mappings with plain-chat fallbacks inside each skill.
+  - Updated `scripts/publish/lib/spec-audit.mjs` and `scripts/publish/lib/gates.mjs` (`G3`, `G4`, `G6`) to audit both `plugins/*/skills/*/` and `skills/publish/`.
+
+## [1.17.0] - 2026-12-02
+
+### Changed
+- **Multi-Agent Upgrade Skill (`multi-agent-upgrade`) — User-Selected Worktrees, Cross-Tool Hooks & Optional Worktrunk**:
+  - Updated Gate 2 (`references/gate-2-components/rulebook.md`) to always ask which git worktree workflow the user wants (`git worktree`, `claude --worktree`, Codex/Antigravity, optional `Worktrunk`, custom, or leave out) and obey their choice strictly.
+  - Updated Batch 4 (`(d)` hooks) to target **all three** supported coding tools (Antigravity, Claude Code, Codex) together by default using the shared `.agents/hooks/multi-agent-guard.mjs` script (while still allowing per-tool selection).
+  - Added optional Batch 5 Worktrunk component `(g)` (`(g1)` `.config/wt.toml` blocking `pre-start` / `pre-merge` hooks, `(g2)` `AGENTS.md` `--base` pitfall note, `(g3)` full-word aliases `start-agent-session` / `finish-agent-session`, `(g4)` opt-in `hash_port` dev-server port rule) — shown and emitted **only** when the user selects Worktrunk.
+  - Added `skills/multi-agent-upgrade/references/gate-4-preview/worktrunk.md` documenting verified `v0.83.0` behavior (`worktrunk.dev`), Windows `git-wt` / Git Bash requirements, and explicit `UNVERIFIED` items; extended `assets/multi-agent-guard.mjs` with `--worktrunk=pre-start` and `--worktrunk=pre-merge` inspection over `git diff --name-only <target>..HEAD`; bumped `plugin.json` to `1.17.0`.
+
 ## [1.16.0] - 2026-12-02
 
 ### Added

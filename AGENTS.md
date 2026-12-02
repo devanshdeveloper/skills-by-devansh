@@ -10,13 +10,12 @@ Authoring and distribution repository for `skills-by-devansh`, a collection of A
 - **Formats**: Markdown runbooks with YAML frontmatter, Node.js CLI scripts (CommonJS/ESM)
 
 ## Repo Map
-- `skills/`: Published skills catalog (`create-nextjs-website`, `create-nww-website`, `nww`, `publish`)
-- `skills/<name>/SKILL.md`: Core runbook with YAML frontmatter (`name`, `description`)
-- `skills/<name>/references/`: Modular stage guides and technical documentation
-- `skills/<name>/scripts/`: Companion CLI helper utilities (`assets-optimizer`, `stock-fetch`, `client-review`, `reference-capture`, `site-fetch`, `client-notify`, `structure-audit`, `seo`, `content-pipeline`)
+- `plugins/`: Cross-tool self-contained plugins (`anti-slop`, `apply-best-practices`, `asset-optimizer`, `create-nextjs-website`, `integrate-nww-cms`, `multi-agent-upgrade`, `nww-website`, `onboard`, `poc-to-proposal`, `sales-pipeline`), each with `.claude-plugin/`, `.codex-plugin/`, `.cursor-plugin/`, `.antigravity-plugin/`, `README.md`, and `skills/<skill>/`
+- `.claude-plugin/`, `.agents/plugins/`, `.cursor-plugin/`: Repo-root marketplaces for Claude Code, Codex, and Cursor
+- `skills/publish/`: Internal maintainer-only release skill (`metadata.internal: true`)
 - `scripts/publish/`: Repository preflight validation, security scan, and release automation
 - `docs/`: Repository architecture and documentation
-- `.agents/`: Antigravity configuration layer (rules, skills, hooks)
+- `.agents/`: Maintainer customization layer (rules, hooks, local skill mirrors)
 - `context/`: [Git-ignored] Local scratch notes, task logs, and testing fixtures (off-limits)
 
 ## Exact Commands
@@ -24,25 +23,25 @@ Execute only verbatim commands matching what exists in this repository:
 - **List / Discover Skills locally**: `DISABLE_TELEMETRY=1 npx skills add . --list`
 - **Hard Pull / Update Skills from Remote**: `DISABLE_TELEMETRY=1 npx skills update -y` (or `DISABLE_TELEMETRY=1 npx skills add devanshdeveloper/skills-by-devansh -y`)
 - **Test Skill Prompt output**: `DISABLE_TELEMETRY=1 npx skills use . --skill <skill-name>`
-- **Scaffold New Skill Template**: `npx skills init <skill-name>` (inside `skills/`)
+- **Scaffold New Skill Template**: `npx skills init <skill-name>` (inside `plugins/<plugin>/skills/`)
 - **Syntax Check Node Scripts**: `node --check <path-to-script.js>`
-- **Run Asset Optimizer**: `node skills/create-nww-website/scripts/assets-optimizer/index.js`
-- **Run Stock Fetch**: `node skills/create-nww-website/scripts/stock-fetch/index.js`
-- **Run Client Review Generator**: `node skills/create-nww-website/scripts/client-review/index.js`
-- **Run Reference Capture**: `node skills/create-nww-website/scripts/reference-capture/index.js`
-- **Run Universal Site Fetcher (Previous Site & References)**: `node skills/create-nww-website/scripts/site-fetch/index.js --help`
-- **Run Client Milestone Notifier**: `node skills/create-nww-website/scripts/client-notify/index.js`
-- **Run Structure & Deliverables Auditor**: `node skills/create-nww-website/scripts/structure-audit/index.js`
-- **Run PageSpeed Check**: `node skills/create-nww-website/scripts/seo/pagespeed-check.js --help`
-- **Run Robots & Sitemap Parser**: `node skills/create-nww-website/scripts/seo/sitemap-robots-parser.js --help`
-- **Run Content Pipeline CLI**: `node skills/create-nww-website/scripts/content-pipeline/index.js --help`
-- **Validate MDX against Zod Schema**: `node skills/create-nww-website/scripts/content-pipeline/index.js validate --help`
-- **Audit SEO Rules on Content**: `node skills/create-nww-website/scripts/content-pipeline/index.js seo-check --help`
-- **Compile MDX to JSON Seeds**: `node skills/create-nww-website/scripts/content-pipeline/index.js to-seed --help`
-- **Push Seeds to CMS (Dry-Run)**: `node skills/create-nww-website/scripts/content-pipeline/index.js push --help`
-- **Upload Local Media/Images to CMS**: `node skills/create-nww-website/scripts/content-pipeline/index.js upload --help`
-- **Update Document in CMS**: `node skills/create-nww-website/scripts/content-pipeline/index.js update --help`
-- **Delete Document from CMS**: `node skills/create-nww-website/scripts/content-pipeline/index.js delete --help`
+- **Run Asset Optimizer**: `node plugins/nww-website/skills/create-nww-website/scripts/assets-optimizer/index.js`
+- **Run Stock Fetch**: `node plugins/nww-website/skills/create-nww-website/scripts/stock-fetch/index.js`
+- **Run Client Review Generator**: `node plugins/nww-website/skills/create-nww-website/scripts/client-review/index.js`
+- **Run Reference Capture**: `node plugins/nww-website/skills/create-nww-website/scripts/reference-capture/index.js`
+- **Run Universal Site Fetcher (Previous Site & References)**: `node plugins/nww-website/skills/create-nww-website/scripts/site-fetch/index.js --help`
+- **Run Client Milestone Notifier**: `node plugins/nww-website/skills/create-nww-website/scripts/client-notify/index.js`
+- **Run Structure & Deliverables Auditor**: `node plugins/nww-website/skills/create-nww-website/scripts/structure-audit/index.js`
+- **Run PageSpeed Check**: `node plugins/nww-website/skills/create-nww-website/scripts/seo/pagespeed-check.js --help`
+- **Run Robots & Sitemap Parser**: `node plugins/nww-website/skills/create-nww-website/scripts/seo/sitemap-robots-parser.js --help`
+- **Run Content Pipeline CLI**: `node plugins/nww-website/skills/create-nww-website/scripts/content-pipeline/index.js --help`
+- **Validate MDX against Zod Schema**: `node plugins/nww-website/skills/create-nww-website/scripts/content-pipeline/index.js validate --help`
+- **Audit SEO Rules on Content**: `node plugins/nww-website/skills/create-nww-website/scripts/content-pipeline/index.js seo-check --help`
+- **Compile MDX to JSON Seeds**: `node plugins/nww-website/skills/create-nww-website/scripts/content-pipeline/index.js to-seed --help`
+- **Push Seeds to CMS (Dry-Run)**: `node plugins/nww-website/skills/create-nww-website/scripts/content-pipeline/index.js push --help`
+- **Upload Local Media/Images to CMS**: `node plugins/nww-website/skills/create-nww-website/scripts/content-pipeline/index.js upload --help`
+- **Update Document in CMS**: `node plugins/nww-website/skills/create-nww-website/scripts/content-pipeline/index.js update --help`
+- **Delete Document from CMS**: `node plugins/nww-website/skills/create-nww-website/scripts/content-pipeline/index.js delete --help`
 - **Run Security Scan**: `node scripts/publish/security-scan.mjs`
 - **Run Preflight Checks**: `node scripts/publish/preflight.mjs --dry-run`
 - **Run Release (Dry Run)**: `node scripts/publish/release.mjs --dry-run`

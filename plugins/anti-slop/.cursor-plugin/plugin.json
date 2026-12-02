@@ -1,0 +1,11 @@
+{
+  "name": "anti-slop",
+  "version": "2.0.0",
+  "description": "Scans website source files and strips AI-generated visual, copy, structural, and code leftovers via pure deletion without adding replacement content or styles.",
+  "author": {
+    "name": "Devansh"
+  },
+  "homepage": "https://skills.sh/devanshdeveloper/skills-by-devansh",
+  "repository": "https://github.com/devanshdeveloper/skills-by-devansh",
+  "license": "MIT"
+}

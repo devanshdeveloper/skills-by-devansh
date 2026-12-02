@@ -1,0 +1,11 @@
+{
+  "name": "apply-best-practices",
+  "version": "2.0.0",
+  "description": "Detects repository technology stack, discovers and security-vets best-practice skills via skills.sh, and applies vetted recommendations behind human approval gates.",
+  "author": {
+    "name": "Devansh"
+  },
+  "homepage": "https://skills.sh/devanshdeveloper/skills-by-devansh",
+  "repository": "https://github.com/devanshdeveloper/skills-by-devansh",
+  "license": "MIT"
+}
