@@ -1,0 +1,12 @@
+{
+  "name": "create-next-web-erps-application",
+  "version": "2.1.0",
+  "description": "Builds one new application inside an existing Next Web ERPs portal through five human-approved gates from ideation to manual testing and deployment.",
+  "skills": "./skills/",
+  "author": {
+    "name": "Devansh"
+  },
+  "homepage": "https://skills.sh/devanshdeveloper/skills-by-devansh",
+  "repository": "https://github.com/devanshdeveloper/skills-by-devansh",
+  "license": "MIT"
+}

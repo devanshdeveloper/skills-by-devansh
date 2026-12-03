@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "1.0.0",
+  "applicationName": "Asset Maintenance",
+  "applicationSlug": "asset-maintenance",
+  "targetErpModule": {
+    "applicationKey": "BillDesk",
+    "userType": "Business",
+    "portalPrefix": "/app/business"
+  },
+  "deployTarget": "test",
+  "currentGate": 4,
+  "currentStep": "step-3-routes-addition",
+  "currentModuleSlug": "maintenance-requests",
+  "gates": {
+    "gate-1-ideation": {
+      "status": "approved",
+      "updatedAt": "2026-12-04T10:00:00.000Z",
+      "approvedAt": "2026-12-04T10:25:00.000Z",
+      "outputFile": "erp-applications/asset-maintenance/ideation.md"
+    },
+    "gate-2-sow": {
+      "status": "approved",
+      "updatedAt": "2026-12-04T10:30:00.000Z",
+      "approvedAt": "2026-12-04T10:50:00.000Z",
+      "outputFile": "erp-applications/asset-maintenance/sow.md"
+    },
+    "gate-3-application-setup": {
+      "status": "approved",
+      "stepAStatus": "approved",
+      "stepBStatus": "approved",
+      "updatedAt": "2026-12-04T11:10:00.000Z",
+      "approvedAt": "2026-12-04T11:35:00.000Z",
+      "outputFile": "erp-applications/asset-maintenance/application-setup.md"
+    },
+    "gate-4-module-creation": {
+      "status": "in_progress",
+      "updatedAt": "2026-12-04T12:15:00.000Z",
+      "approvedAt": null
+    },
+    "gate-5-manual-testing": {
+      "status": "pending",
+      "updatedAt": null,
+      "approvedAt": null,
+      "outputFile": "erp-applications/asset-maintenance/manual-test.md"
+    }
+  },
+  "modules": [
+    {
+      "phase": 1,
+      "slug": "equipment-registry",
+      "moduleKey": "EquipmentRegistry",
+      "status": "approved",
+      "currentStep": "completed",
+      "pdfRequired": false,
+      "pdfStatus": "skipped: no PDF in SOW",
+      "steps": {
+        "step-1-pattern-detection": { "status": "approved", "approvedAt": "2026-12-04T11:45:00.000Z" },
+        "step-2-schema-design": { "status": "approved", "approvedAt": "2026-12-04T11:55:00.000Z" },
+        "step-3-routes-addition": { "status": "approved", "approvedAt": "2026-12-04T12:00:00.000Z" },
+        "step-4-frontend-creation": { "status": "approved", "approvedAt": "2026-12-04T12:08:00.000Z" },
+        "step-5-pdf-creation": { "status": "skipped", "note": "skipped: no PDF in SOW" }
+      },
+      "manualTestFile": "erp-applications/asset-maintenance/modules/equipment-registry/manual-test.md",
+      "approvedAt": "2026-12-04T12:12:00.000Z"
+    },
+    {
+      "phase": 2,
+      "slug": "maintenance-requests",
+      "moduleKey": "MaintenanceRequests",
+      "status": "in_progress",
+      "currentStep": "step-3-routes-addition",
+      "pdfRequired": true,
+      "pdfStatus": "pending",
+      "steps": {
+        "step-1-pattern-detection": { "status": "approved", "approvedAt": "2026-12-04T12:15:00.000Z" },
+        "step-2-schema-design": { "status": "approved", "approvedAt": "2026-12-04T12:25:00.000Z" },
+        "step-3-routes-addition": { "status": "awaiting_approval", "approvedAt": null },
+        "step-4-frontend-creation": { "status": "pending", "approvedAt": null },
+        "step-5-pdf-creation": { "status": "pending", "approvedAt": null }
+      },
+      "manualTestFile": "erp-applications/asset-maintenance/modules/maintenance-requests/manual-test.md",
+      "approvedAt": null
+    }
+  ]
+}

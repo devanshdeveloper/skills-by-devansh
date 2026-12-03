@@ -1,0 +1,16 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "create-next-web-erps-application",
+  "displayName": "Create Next Web ERPs Application",
+  "version": "2.1.0",
+  "description": "Builds one new application inside an existing Next Web ERPs portal through five human-approved gates from ideation to manual testing and deployment.",
+  "author": {
+    "name": "Devansh"
+  },
+  "homepage": "https://skills.sh/devanshdeveloper/skills-by-devansh",
+  "repository": "https://github.com/devanshdeveloper/skills-by-devansh",
+  "license": "MIT",
+  "suggestedPrompts": [
+    "/create-next-web-erps-application"
+  ]
+}

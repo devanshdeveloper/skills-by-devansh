@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "Self-contained AI agent plugins and workflows for Claude Code, Codex, Cursor, Antigravity, and skills.sh.",
-    "version": "2.0.0"
+    "version": "2.1.0"
   },
   "plugins": [
     {
@@ -25,6 +25,12 @@
       "source": "./plugins/asset-optimizer",
       "version": "2.0.0",
       "description": "Optimizes images, videos, PDFs, and brand logos into lightweight responsive WebP and MP4 assets with byte budget enforcement and manifest indexing."
+    },
+    {
+      "name": "create-next-web-erps-application",
+      "source": "./plugins/create-next-web-erps-application",
+      "version": "2.1.0",
+      "description": "Builds one new sub-application inside an existing Next Web ERPs portal through five human-approved gates from ideation to manual testing and deployment."
     },
     {
       "name": "create-nextjs-website",

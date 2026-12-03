@@ -12,6 +12,7 @@ A collection of agent skills compatible with the [skills.sh](https://skills.sh/)
 | **anti-slop** | Scans website source files, compiles candidate removals, and strips AI-generated visual, copy, structural, and code leftovers via pure deletion without adding replacement content or styles. Supports default Script Mode and Browser Inspection Mode. | `plugins/anti-slop/skills/anti-slop/SKILL.md` |
 | **apply-best-practices** | Detects repository technology stack and architectural concerns, discovers and security-vets official best-practice skills via find-skills and skills.sh, and applies vetted recommendations incrementally behind explicit per-skill human approval gates. | `plugins/apply-best-practices/skills/apply-best-practices/SKILL.md` |
 | **asset-optimizer** | Optimizes images, videos, PDFs, and brand logos into lightweight, responsive WebP/MP4 assets with byte budget enforcement and manifest indexing. | `plugins/asset-optimizer/skills/asset-optimizer/SKILL.md` |
+| **create-next-web-erps-application** | Builds one new sub-application inside one existing Next Web ERPs portal from ideation through SOW, shell setup, module-by-module implementation, and manual testing behind explicit human approval gates. | `plugins/create-next-web-erps-application/skills/create-next-web-erps-application/SKILL.md` |
 | **create-nextjs-website** | Scaffold modern Next.js web applications with App Router, TypeScript, and production-ready structure. | `plugins/create-nextjs-website/skills/create-nextjs-website/SKILL.md` |
 | **create-nww-website** | Orchestrates end-to-end creation of Next.js websites with optional NWW CMS integration using a 10-stage human-gated workflow. | `plugins/nww-website/skills/create-nww-website/SKILL.md` |
 | **integrate-nww-cms** | Audits an existing Next.js website, maps content to NWW CMS models, scaffolds a typed data-access client, migrates pages one by one with fallback resilience, unifies SEO and structured data, and configures on-demand revalidation. | `plugins/integrate-nww-cms/skills/integrate-nww-cms/SKILL.md` |
@@ -297,6 +298,27 @@ Every stage requires explicit human approval via `APPROVE GATE N` before advanci
 4. **Gate 4 (Page-by-Page Migration):** Migrates content sources page-by-page under iterative approval. Preserves existing layout and Tailwind styles verbatim; enforces CMS fallbacks; strictly maintains image slots as placeholders until approved one file per page in `.nww-cms/images/<page-slug>.json`.
 5. **Gate 5 (SEO & Structured Data):** Dynamic metadata, OpenGraph, canonical URLs, validated Schema.org JSON-LD with safe `<` escaping, and CMS-driven sitemap generation.
 6. **Gate 6 (Revalidation & Handoff):** Configures on-demand ISR revalidation webhook (`/api/revalidate`), rollback runbook, and delivers an exhaustive manual test checklist.
+
+---
+
+## Skill: `create-next-web-erps-application`
+
+Builds **one** sub-application inside **one** existing Next Web ERPs portal (`Application` / `UserType` such as `Campus`/`Admin`, `BillDesk`/`Business`, `Website`, or `Agency`), advancing one `APPROVED` gate and one module phase at a time.
+
+### Install
+
+```bash
+DISABLE_TELEMETRY=1 npx skills add devanshdeveloper/skills-by-devansh --skill create-next-web-erps-application
+```
+
+### Usage
+
+```text
+/create-next-web-erps-application
+```
+
+- Tracks resumable state and per-gate deliverables under `erp-applications/<application-slug>/` (`state.json`, `ideation.md`, `sow.md`, `application-setup.md`, `modules/<module-slug>/manual-test.md`, `manual-test.md`, `output.md`).
+- Enforces five sequential gates: **1 Ideation** (one-question-at-a-time interview) -> **2 SOW** (frozen scope) -> **3 Application Setup** (Step A detection, Step B empty shell) -> **4 Module Creation** (5 steps per module phase + single lint/build close) -> **5 Manual Testing** (`PASS`/`FAIL` loop + commit, push, and `scripts/deploy.js`).
 
 ---
 

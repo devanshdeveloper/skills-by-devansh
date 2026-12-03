@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.0] - 2026-12-04
+
+### Added
+- **Create Next Web ERPs Application Skill (`create-next-web-erps-application`)**:
+  - Added self-contained cross-tool plugin `plugins/create-next-web-erps-application/` (`.antigravity-plugin/`, `.claude-plugin/`, `.codex-plugin/`, `.cursor-plugin/`, `README.md`, `agents/openai.yaml`) with explicit-only invocation (`disable-model-invocation: true`, `allow_implicit_invocation: false`).
+  - Implemented 5-gate progressive-disclosure workflow under `plugins/create-next-web-erps-application/skills/create-next-web-erps-application/`:
+    - **Gate 1 (`gate-1-ideation`)**: One-question-at-a-time interview with `(Recommended)` answers and cross-agent `agent-tools.md` mappings, outputting `ideation.md` and `state.json`.
+    - **Gate 2 (`gate-2-sow`)**: Scope-frozen `sow.md` authored from `resources/sow-template.md` with ordered module phases and manual acceptance criteria.
+    - **Gate 3 (`gate-3-application-setup`)**: Two-step shell setup (Step A read-only registration detection across `Application.jsx`/`Application.js`, `*Modules.js`, `Registry.js`, routes, and sidebar; Step B empty shell only with manual checklist).
+    - **Gate 4 (`gate-4-module-creation`)**: One module per phase across 5 explicit-approval steps (`step-1-pattern-detection.md`, `step-2-schema-design.md`, `step-3-routes-addition.md`, `step-4-frontend-creation.md`, `step-5-pdf-creation.md`), ending with `modules/<module-slug>/manual-test.md`, single lint/build run, `.changeset/` note, and `<= 10` files/folder check.
+    - **Gate 5 (`gate-5-manual-testing`)**: Whole-application checklist (`manual-test.md`), `PASS`/`FAIL` fix loop, and post-`APPROVED` commit, push, `scripts/deploy.js`, and `output.md` generation.
+  - Added `resources/sow-template.md`, `resources/manual-test-checklist-template.md`, and `resources/state-example.json`.
+  - Registered `create-next-web-erps-application` in `skills.manifest.json`, `.claude-plugin/marketplace.json`, `.agents/plugins/marketplace.json`, `.cursor-plugin/marketplace.json`, and `README.md`.
+
 ## [2.0.0] - 2026-12-02
 
 ### Changed (Breaking Repository Layout — Cross-Tool Plugin Architecture)

@@ -47,6 +47,20 @@
       "category": "Productivity"
     },
     {
+      "name": "create-next-web-erps-application",
+      "version": "2.1.0",
+      "description": "Builds one new sub-application inside an existing Next Web ERPs portal through five human-approved gates from ideation to manual testing and deployment.",
+      "source": {
+        "source": "local",
+        "path": "./plugins/create-next-web-erps-application"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Coding"
+    },
+    {
       "name": "create-nextjs-website",
       "version": "2.0.0",
       "description": "Scaffolds modern Next.js web applications with App Router, TypeScript, and clean modular component architecture.",
